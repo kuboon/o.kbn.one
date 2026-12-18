@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <title>{{ title }} | kuboon blog</title>
     <link rel="stylesheet" href="/style/main.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-2CYGW8D5TM"
     ></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push("js", new Date(), "config", "G-2CYGW8D5TM");
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push("js", new Date(), "config", "G-2CYGW8D5TM");
     </script>
     <link
       rel="alternate"
@@ -48,19 +49,19 @@
     {{ content }}
   </body>
   <script type="module">
-    const elm = document.getElementById("doki");
-    if (elm) {
-      const { Doki } = await import(
-        "https://kuboon.github.io/doki/doki.js"
-      );
-      function update() {
-        elm.textContent = new Doki(new Date()).fmt("short") + Doki.Symbol;
-      }
-      update();
-      setInterval(update, 1000);
-      elm.addEventListener("click", () => {
-        location.href = "https://kuboon.github.io/doki/";
-      });
+  const elm = document.getElementById("doki");
+  if (elm) {
+    const { Doki } = await import(
+      "https://kuboon.github.io/doki/doki.js"
+    );
+    function update() {
+      elm.textContent = new Doki(new Date()).fmt("short") + Doki.Symbol;
     }
+    update();
+    setInterval(update, 1000);
+    elm.addEventListener("click", () => {
+      location.href = "https://kuboon.github.io/doki/";
+    });
+  }
   </script>
 </html>
